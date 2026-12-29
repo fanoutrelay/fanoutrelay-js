@@ -1,0 +1,66 @@
+{
+  "name": "@fanoutrelay/sdk",
+  "version": "0.1.0",
+  "description": "Official TypeScript SDK for the FanoutRelay webhook router, audit logs API, and HTML-to-PDF API.",
+  "license": "MIT",
+  "author": {
+    "name": "FanoutRelay",
+    "url": "https://fanoutrelay.com"
+  },
+  "homepage": "https://fanoutrelay.com/docs",
+  "repository": {
+    "type": "git",
+    "url": "https://github.com/fanoutrelay/fanoutrelay-js.git"
+  },
+  "bugs": {
+    "url": "https://fanoutrelay.com/contact"
+  },
+  "keywords": [
+    "fanoutrelay",
+    "webhooks",
+    "audit-logs",
+    "html-to-pdf",
+    "sdk"
+  ],
+  "type": "module",
+  "main": "./dist/index.cjs",
+  "module": "./dist/index.js",
+  "types": "./dist/index.d.ts",
+  "exports": {
+    ".": {
+      "import": {
+        "types": "./dist/index.d.ts",
+        "default": "./dist/index.js"
+      },
+      "require": {
+        "types": "./dist/index.d.cts",
+        "default": "./dist/index.cjs"
+      }
+    }
+  },
+  "files": [
+    "dist",
+    "README.md",
+    "LICENSE",
+    "CHANGELOG.md"
+  ],
+  "engines": {
+    "node": ">=18"
+  },
+  "sideEffects": false,
+  "scripts": {
+    "build": "tsup",
+    "lint": "tsc --noEmit -p tsconfig.json && tsc --noEmit -p tsconfig.test.json",
+    "test": "npm run build && node --test test/*.test.mjs",
+    "prepublishOnly": "npm run lint && npm test"
+  },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "tsup": "^8.3.5",
+    "typescript": "^5.7.2"
+  },
+  "publishConfig": {
+    "access": "public",
+    "provenance": true
+  }
+}
